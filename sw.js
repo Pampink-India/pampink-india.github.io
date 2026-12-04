@@ -1,7 +1,7 @@
 /* PAMPINK offline support: caches the app shell so the site opens quickly and works offline for browsing.
    Live data (products, orders, login) is never cached. */
-const VERSION = 'pp-v1';
-const SHELL = ['./', 'index.html', 'css/styles.css', 'js/config.js', 'js/core.js', 'js/shop.js', 'js/account.js', 'js/partners.js', 'js/admin.js', 'js/boot.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'pp-v2';
+const SHELL = ['./', 'index.html', 'css/styles.css', 'js/config.js', 'js/core.js', 'js/shop.js', 'js/account.js', 'js/partners.js', 'js/care.js', 'js/admin.js', 'js/boot.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

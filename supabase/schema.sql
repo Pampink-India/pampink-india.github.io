@@ -468,9 +468,34 @@ begin
   where code = upper(trim(coalesce(p_code,''))) and status = 'active';
 end $$;
 
+-- ============ PUBLIC ORDER TRACKER (no login; needs order number AND mobile number) ============
+-- Returns only status fields. Never returns the address, UTR or customer name.
+create or replace function public.track_order(p_order_no text, p_phone text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare o public.orders; ev jsonb; digits text;
+begin
+  digits := right(regexp_replace(coalesce(p_phone,''), '\D', '', 'g'), 10);
+  if length(digits) < 10 or trim(coalesce(p_order_no,'')) = '' then
+    return jsonb_build_object('found', false);
+  end if;
+  select * into o from public.orders
+   where order_no = upper(trim(p_order_no))
+     and right(regexp_replace(ship_phone, '\D', '', 'g'), 10) = digits;
+  if not found then
+    return jsonb_build_object('found', false);
+  end if;
+  select coalesce(jsonb_agg(jsonb_build_object('status', e.status, 'note', e.note, 'at', e.created_at) order by e.created_at), '[]'::jsonb)
+    into ev from public.order_events e where e.order_id = o.id;
+  return jsonb_build_object(
+    'found', true, 'order_no', o.order_no, 'status', o.status, 'payment_status', o.payment_status,
+    'total', o.total, 'courier', o.courier, 'tracking_no', o.tracking_no,
+    'created_at', o.created_at, 'events', ev);
+end $$;
+
 -- let logged-in users call the functions (anonymous visitors cannot)
 revoke execute on all functions in schema public from public, anon;
-grant execute on function public.is_admin(), public.setting(text), public.record_referral_visit(text) to anon, authenticated;
+grant execute on function public.is_admin(), public.setting(text), public.record_referral_visit(text),
+  public.track_order(text, text) to anon, authenticated;
 grant execute on function public.place_order(jsonb,jsonb,text,text), public.submit_payment(uuid,text),
   public.cancel_order(uuid), public.admin_verify_payment(uuid,boolean,text),
   public.admin_set_status(uuid,text,text,text,text), public.register_affiliate(text),
