@@ -1,6 +1,5 @@
-// PAMPINK settings. The two Supabase values below are PUBLIC by design
-// (security comes from the database rules), so it is safe to keep them here.
+// PAMPINK settings. These two values are PUBLIC by design (security comes from the database rules).
 window.PP_CONFIG = {
-  SUPABASE_URL: "",       // e.g. https://abcdxyz.supabase.co
-  SUPABASE_ANON_KEY: ""   // the "anon public" key from Supabase > Project Settings > API
+  SUPABASE_URL: "https://gvwukabqwomiipfwkbob.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_69K7Lro56nBN9InO3KTpSA_SebdMuWP"
 };
