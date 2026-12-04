@@ -30,7 +30,7 @@
   PP.A.quickAdd = async (el) => {
     const id = el.dataset.id; const mode = PP.cart.mode();
     let qty = 1;
-    if (mode === 'wholesale') { const p = (PP.v.products || []).find((x) => x.id === id); qty = p ? p.wholesale_min_qty : 1; }
+    if (mode === 'wholesale') { const p = (PP.v.products || []).find((x) => String(x.id) === String(id)); qty = p ? p.wholesale_min_qty : 1; }
     PP.cart.add(id, qty); PP.toast('Added to cart', 'ok');
   };
 
@@ -130,7 +130,7 @@
     const rows = await PP.q(PP.sb.from('products').select('*').in('id', items.map((i) => i.id)).eq('is_active', true));
     const mode = PP.cart.mode(); const lines = []; const keep = [];
     items.forEach((it) => {
-      const p = rows.find((r) => r.id === it.id); if (!p) return;
+      const p = rows.find((r) => String(r.id) === String(it.id)); if (!p) return;
       const qty = Math.max(1, Math.min(it.qty, p.stock || 1)); keep.push({ id: it.id, qty });
       const price = PP.unitPrice(p, mode); const issues = [];
       if (p.stock <= 0) issues.push('Out of stock');

@@ -110,7 +110,7 @@ create index if not exists orders_aff_idx on public.orders(affiliate_id);
 create table if not exists public.order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references public.orders(id) on delete cascade,
-  product_id uuid references public.products(id) on delete set null,
+  product_id bigint references public.products(id) on delete set null,
   name text not null,
   qty integer not null check (qty > 0),
   unit_price numeric(10,2) not null
@@ -267,7 +267,7 @@ begin
   loop
     q := (it->>'qty')::int;
     if q is null or q < 1 or q > 1000 then raise exception 'Invalid quantity'; end if;
-    select * into prod from public.products where id = (it->>'id')::uuid and is_active for update;
+    select * into prod from public.products where id = (it->>'id')::bigint and is_active for update;
     if not found then raise exception 'A product in your cart is no longer available'; end if;
     if prod.stock < q then raise exception 'Only % left of %', prod.stock, prod.name; end if;
     if p_type = 'wholesale' then
@@ -294,7 +294,7 @@ begin
           trim(p_address->>'name'), trim(p_address->>'phone'), addr);
 
   insert into public.order_items (order_id, product_id, name, qty, unit_price)
-  select oid, (l->>'pid')::uuid, l->>'name', (l->>'qty')::int, (l->>'price')::numeric
+  select oid, (l->>'pid')::bigint, l->>'name', (l->>'qty')::int, (l->>'price')::numeric
   from jsonb_array_elements(lines) l;
 
   insert into public.order_events (order_id, status, note) values (oid, 'pending_payment', 'Order placed');

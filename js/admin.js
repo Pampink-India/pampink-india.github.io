@@ -126,7 +126,7 @@
         : PP.empty('🌸', 'No products yet', 'Add your first product.')}`;
   };
   PP.A.prodNew = () => openProd(null);
-  PP.A.prodEdit = (el) => openProd((PP.v.prods || []).find((p) => p.id === el.dataset.id));
+  PP.A.prodEdit = (el) => openProd((PP.v.prods || []).find((p) => String(p.id) === String(el.dataset.id)));
   PP.A.prodToggle = async (el) => { await PP.q(PP.sb.from('products').update({ is_active: el.dataset.on !== '1' }).eq('id', el.dataset.id)); PP.render(); };
   function openProd(p) {
     p = p || { is_active: true, category: 'General', wholesale_min_qty: 10, stock: 0 };
