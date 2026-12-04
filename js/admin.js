@@ -227,6 +227,7 @@
     ['store_name', 'Store name', 'text'], ['upi_id', 'Your UPI ID (customers pay here)', 'text'], ['upi_name', 'Name shown in UPI apps', 'text'],
     ['shipping_fee', 'Delivery charge (₹)', 'number'], ['free_shipping_above', 'Free delivery above (₹, 0 = never)', 'number'],
     ['affiliate_commission_pct', 'Default affiliate commission (%)', 'number'], ['support_phone', 'Support phone', 'text'], ['support_email', 'Support email', 'email'],
+    ['hero_image_url', 'Home page photo URL (optional, https link to a photo you have rights to use)', 'url'],
   ];
   VIEWS.settings = async () => {
     const rows = await PP.q(PP.sb.from('settings').select('key,value'));

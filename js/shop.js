@@ -37,37 +37,56 @@
   /* ---------- home ---------- */
   PP.route('/', async () => {
     const products = await fetchProducts(); PP.v.products = products; const mode = PP.cart.mode();
-    const cats = [...new Set(products.map((p) => p.category))];
     const free = Number(PP.setting('free_shipping_above', 0));
+    const heroImg = PP.setting('hero_image_url', '');
+    const cats = [['Sanitary Pads', '🌸', 'Soft, reliable protection for every flow.'], ['Menstrual Cups', '🌷', 'Reusable comfort, designed to last.'], ['Daily Care', '🍃', 'Light, fresh, everyday confidence.'], ['Intimate Care', '💧', 'Gentle washes for daily hygiene.']];
+    const phases = [['1', 'Menstrual', 'Days 1 to 5', 'Bleeding starts. Rest, warmth and water can help you feel more comfortable.'], ['2', 'Follicular', 'After your period', 'Energy often builds as the body prepares an egg.'], ['3', 'Ovulation', 'Around mid-cycle', 'An egg may be released. Some people notice more slippery discharge.'], ['4', 'Luteal', 'Last two weeks', 'Hormones shift before a period. Cramps, mood or appetite changes are common.']];
     return html`
-    <section class="hero"><div class="wrap">
-      <div class="reveal">
-        <span class="eyebrow">Women's care, made beautifully simple</span>
-        <h1>Care that feels as <em>good</em> as it looks.</h1>
-        <p class="lead">Premium pads, cups, liners and intimate care, chosen for comfort and delivered to your door.</p>
-        <div class="ctas"><a class="btn" href="#/shop">Shop the collection</a><a class="btn ghost" href="#/affiliate">Earn with PAMPINK</a></div>
-        <div class="stats-row"><div>UPI<span>Pay in seconds</span></div><div>Live<span>Track every order</span></div><div>Secure<span>Private customer data</span></div></div>
+    <section class="hero2"><div class="wrap hero2-grid">
+      <div class="reveal in">
+        <span class="eyebrow">Women's care &middot; Menstrual health</span>
+        <h1>Confidence, <em>every</em> cycle.</h1>
+        <p class="lead">Carefully chosen pads, cups, liners and intimate care, with clear guidance for every stage of your cycle.</p>
+        <div class="ctas"><a class="btn" href="#/shop">Shop the collection</a><a class="btn ghost" href="#/cycle">Track my cycle</a></div>
+        <ul class="trust"><li><span>✓</span> Pay by UPI</li><li><span>✓</span> Track your order</li><li><span>✓</span> Free delivery above ${money(free)}</li></ul>
       </div>
-      <div class="stage" data-hero>
+      ${heroImg ? html`<div class="hero-photo reveal in"><img src="${heroImg}" alt="PAMPINK care products"></div>` : html`<div class="stage" data-hero>
         <div id="hero3d" aria-hidden="true"></div>
         <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 240"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#a3124a"/></linearGradient></defs><path d="M100 12C100 12 22 100 22 154a78 78 0 00156 0C178 100 100 12 100 12z" fill="url(#g1)"/><ellipse cx="100" cy="150" rx="28" ry="22" fill="#fff" opacity=".9"/></svg></div>
-        <div class="float-card a"><span class="dot">\u2713</span><div>Order tracking<small>Step by step, live</small></div></div>
-        <div class="float-card b"><span class="dot">\u20B9</span><div>Free delivery<small>On orders above ${money(PP.setting('free_shipping_above', 499))}</small></div></div>
-      </div>
+        <div class="float-card a"><span class="dot">📅</span><div>Know your cycle<small>Estimated dates, phase by phase</small></div></div>
+        <div class="float-card b"><span class="dot">🚚</span><div>Track your order<small>Live status, step by step</small></div></div>
+      </div>`}
     </div></section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => html`<span>Pads</span><i>✦</i><span>Cups</span><i>✦</i><span>Liners</span><i>✦</i><span>Intimate care</span><i>✦</i><span>Cycle guide</span><i>✦</i><span>UPI payments</span><i>✦</i><span>Order tracking</span><i>✦</i>`)}</div></div>
+
     <section class="wrap page">
-      <div class="perks">
-        <div class="perk reveal"><div class="ic">🚚</div><div><b>Delivered to you</b><span class="small muted">${free ? 'Free delivery above ' + money(free) : 'Doorstep delivery'}</span></div></div>
-        <div class="perk reveal"><div class="ic">📱</div><div><b>Pay with any UPI app</b><span class="small muted">GPay, PhonePe, Paytm and more</span></div></div>
-        <div class="perk reveal"><div class="ic">📦</div><div><b>Track every order</b><span class="small muted">See each step, start to finish</span></div></div>
-        <div class="perk reveal"><div class="ic">💞</div><div><b>Earn by sharing</b><span class="small muted">Referral commission for affiliates</span></div></div>
+      <div class="sec-head reveal"><div><span class="eyebrow">Shop by need</span><h2 class="mt">Find your everyday essentials</h2></div><a href="#/shop">View all products &rarr;</a></div>
+      <div class="cat-grid">${cats.map(([n, ic, d]) => html`<a class="cat reveal" href="#/shop?cat=${encodeURIComponent(n)}" data-tilt="6"><span class="cat-ic">${ic}</span><b>${n}</b><span class="small muted">${d}</span></a>`)}</div>
+    </section>
+
+    <section class="wrap">
+      <div class="sec-head reveal"><div><span class="eyebrow">Featured</span><h2 class="mt">Made for comfort</h2></div><a href="#/shop">Shop all &rarr;</a></div>
+      ${products.length ? html`<div class="cards">${products.slice(0, 3).map((p) => card(p, mode))}</div>` : PP.empty('🌸', 'Products coming soon', 'Please check back shortly.')}
+    </section>
+
+    <section class="wrap page">
+      <div class="sec-head reveal"><div><span class="eyebrow">Cycle guide</span><h2 class="mt">Understand the four phases</h2></div><a href="#/cycle">Open cycle tracker &rarr;</a></div>
+      <div class="phase-grid">${phases.map(([n, t, when, tip]) => html`<div class="phase reveal" data-tilt="5"><span class="phase-n">${n}</span><h3>${t}</h3><div class="small pill">${when}</div><p class="small muted mt">${tip}</p></div>`)}</div>
+      <p class="small muted mt">Every body is different. This is general information, not medical advice.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="band reveal"><h2>Where is my order?</h2><p>Enter your order number and mobile number to see every step, from payment check to delivery.</p><a class="btn light" href="#/track">Track my order</a></div>
+    </section>
+
+    <section class="wrap page">
+      <div class="sec-head reveal"><div><span class="eyebrow">Questions</span><h2 class="mt">Good to know</h2></div><a href="#/faq">All questions &rarr;</a></div>
+      <div class="faq-list">
+        <details class="reveal" open><summary>Which product should I choose?</summary><p>Pads suit most flows, liners are for light days and freshness, and cups suit people who are comfortable with internal products. Always read the label.</p></details>
+        <details class="reveal"><summary>How do I pay?</summary><p>Pay the total to our UPI ID, then enter the transaction reference (UTR) on the payment screen. We confirm it, then pack your order.</p></details>
+        <details class="reveal"><summary>When should I see a doctor?</summary><p>See a doctor if bleeding soaks through a product every hour for several hours, periods last longer than 7 days, or you have severe pain or bleeding between periods.</p></details>
       </div>
-      <h2 class="mt2">Shop by category</h2>
-      <div class="chips">${cats.map((c) => html`<a class="chip" href="#/shop?cat=${encodeURIComponent(c)}">${c}</a>`)}</div>
-      <div class="row between mt2"><h2 style="margin:0">Popular right now</h2><a href="#/shop">View all &rarr;</a></div>
-      ${products.length ? html`<div class="cards mt">${products.slice(0, 4).map((p) => card(p, mode))}</div>` : PP.empty('🌸', 'Products coming soon', 'Please check back shortly.')}
-      <div class="band mt2 reveal"><h2>Earn with every share</h2><p>Join our affiliate programme, get your own referral link and earn commission on every delivered order.</p><a class="btn" href="#/affiliate">Become an affiliate</a></div>
-      <div class="band alt mt reveal"><h2>Own a store? Become a distributor</h2><p>Wholesale prices and bulk ordering for retailers and resellers. Apply today and we will review your application.</p><a class="btn" href="#/distributor">Apply as distributor</a></div>
     </section>`;
   }, { name: 'home' });
 
