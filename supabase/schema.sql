@@ -155,7 +155,7 @@ begin
   insert into public.profiles (id, full_name, phone, email)
   values (new.id,
           coalesce(new.raw_user_meta_data->>'full_name',''),
-          coalesce(new.raw_user_meta_data->>'phone',''),
+          coalesce(nullif(new.raw_user_meta_data->>'phone',''), coalesce(new.phone,'')),
           coalesce(new.email,''))
   on conflict (id) do nothing;
   return new;
@@ -512,6 +512,13 @@ drop policy if exists "product images admin write" on storage.objects;
 create policy "product images admin write" on storage.objects for all
   using (bucket_id = 'product-images' and public.is_admin())
   with check (bucket_id = 'product-images' and public.is_admin());
+
+-- ============ STORE CONTACT DETAILS (shown on the site; the owner can change them in Settings) ============
+insert into public.settings (key, value) values
+  ('whatsapp_number','919074122212'),
+  ('address','Kochi, Ernakulam, Kerala 682023'),
+  ('support_email','pampinkxare@gmail.com')
+on conflict (key) do update set value = excluded.value where public.settings.value = '';
 
 -- ============ STARTING SETTINGS & SAMPLE PRODUCTS ============
 insert into public.settings (key, value) values

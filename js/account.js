@@ -4,19 +4,59 @@
   const SITE = 'https://pampink-india.github.io/';
   const clean = (s) => String(s || '').replace(/\s|\+91/g, '');
 
+  // Phone OTP login. New numbers create an account automatically.
+  let otpPhone = null; // the +91 number waiting for its code (kept only while the page is open)
+  const otpError = (e) => {
+    const m = String((e && e.message) || '');
+    if (/phone|sms|provider|unsupported/i.test(m)) return 'OTP login is not switched on yet. The store owner needs to enable Phone sign-in in Supabase.';
+    if (/rate|too many|seconds/i.test(m)) return 'Please wait a minute before asking for another code.';
+    return m || 'Could not send the code. Please try again.';
+  };
   PP.route('/login', async () => {
     if (PP.S.user) { PP.go('/account'); return null; }
+    const step = otpPhone
+      ? html`<form data-form="otpVerify">
+          <p class="small muted">We sent a 6-digit code by SMS to <b>${otpPhone}</b>.</p>
+          <div class="field"><label for="oc">Enter the 6-digit code</label><input id="oc" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="letter-spacing:.3em;font-size:1.2rem;text-align:center"></div>
+          <button class="btn block" type="submit">Verify and continue</button>
+          <p class="small center mt"><button class="linkbtn" type="button" data-act="otpReset">Change number or resend code</button></p>
+        </form>`
+      : html`<form data-form="otpSend">
+          <div class="field"><label for="on">Your name (only for a new account)</label><input id="on" name="full_name" autocomplete="name"></div>
+          <div class="field"><label for="op">Mobile number</label>
+            <div class="row" style="flex-wrap:nowrap"><span class="pill" style="min-height:48px;padding:0 14px">+91</span><input id="op" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="10-digit mobile" required></div></div>
+          <button class="btn block" type="submit">Send OTP</button>
+        </form>`;
     return html`<div class="wrap page" style="max-width:460px"><div class="card">
-      <h1>Log in</h1><p class="muted small">Welcome back to PAMPINK.</p>
-      <form data-form="login">
-        <div class="field"><label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email"></div>
-        <div class="field"><label for="lp">Password</label><input id="lp" name="password" type="password" required autocomplete="current-password"></div>
-        <button class="btn block" type="submit">Log in</button>
-      </form>
-      <p class="small center mt"><a href="#/forgot">Forgot password?</a></p>
-      <p class="center mt">New here? <a href="#/register"><b>Create an account</b></a></p>
+      <span class="eyebrow">Login</span>
+      <h1 class="mt">Log in with mobile</h1><p class="muted small">We will send a one-time code by SMS. No password needed.</p>
+      ${step}
+      <details class="mt"><summary class="small"><b>Log in with email instead</b></summary>
+        <form data-form="login" class="mt">
+          <div class="field"><label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="lp">Password</label><input id="lp" name="password" type="password" required autocomplete="current-password"></div>
+          <button class="btn ghost block" type="submit">Log in with email</button>
+        </form>
+        <p class="small center mt"><a href="#/forgot">Forgot password?</a></p>
+      </details>
     </div></div>`;
   }, { name: 'account' });
+  PP.F.otpSend = async (form) => {
+    const f = PP.fd(form), d = clean(f.phone);
+    if (!/^[6-9][0-9]{9}$/.test(d)) throw new Error('Enter a valid 10-digit Indian mobile number');
+    const { error } = await PP.sb.auth.signInWithOtp({ phone: '+91' + d, options: { shouldCreateUser: true, data: { full_name: String(f.full_name || '').trim(), phone: d } } });
+    if (error) throw new Error(otpError(error));
+    otpPhone = '+91' + d; PP.toast('Code sent by SMS', 'ok'); PP.render();
+  };
+  PP.F.otpVerify = async (form) => {
+    const f = PP.fd(form), token = String(f.code || '').replace(/\D/g, '');
+    if (token.length !== 6) throw new Error('Enter the 6-digit code');
+    const { error } = await PP.sb.auth.verifyOtp({ phone: otpPhone, token, type: 'sms' });
+    if (error) throw new Error('That code is wrong or has expired. Try again or resend.');
+    otpPhone = null; await PP.loadUser(); PP.toast('Welcome to PAMPINK!', 'ok');
+    const next = PP.ls.get('pp_next', null); PP.ls.del('pp_next'); PP.go(next || '/account');
+  };
+  PP.A.otpReset = async () => { otpPhone = null; PP.render(); };
   PP.F.login = async (form) => {
     const f = PP.fd(form);
     const { error } = await PP.sb.auth.signInWithPassword({ email: f.email.trim(), password: f.password });
@@ -25,20 +65,8 @@
     const next = PP.ls.get('pp_next', null); PP.ls.del('pp_next'); PP.go(next || '/account');
   };
 
-  PP.route('/register', async () => {
-    if (PP.S.user) { PP.go('/account'); return null; }
-    return html`<div class="wrap page" style="max-width:460px"><div class="card">
-      <h1>Create account</h1><p class="muted small">Save your addresses and track your orders.</p>
-      <form data-form="register">
-        <div class="field"><label for="rn">Full name</label><input id="rn" name="full_name" required autocomplete="name"></div>
-        <div class="field"><label for="rp">Mobile number</label><input id="rp" name="phone" required inputmode="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile"></div>
-        <div class="field"><label for="re">Email</label><input id="re" name="email" type="email" required autocomplete="email"></div>
-        <div class="field"><label for="rw">Password (min 6 characters)</label><input id="rw" name="password" type="password" required minlength="6" autocomplete="new-password"></div>
-        <button class="btn block" type="submit">Create account</button>
-      </form>
-      <p class="center mt small">Already have an account? <a href="#/login"><b>Log in</b></a></p>
-    </div></div>`;
-  }, { name: 'account' });
+  // One sign-in screen for new and returning customers: the OTP login creates the account.
+  PP.route('/register', async () => { PP.go('/login'); return null; }, { name: 'account' });
   PP.F.register = async (form) => {
     const f = PP.fd(form), phone = clean(f.phone);
     if (!/^[0-9]{10}$/.test(phone)) throw new Error('Enter a valid 10-digit mobile number');

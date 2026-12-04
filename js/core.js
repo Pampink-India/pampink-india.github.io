@@ -117,12 +117,14 @@
   PP.renderFooter = () => {
     const f = PP.$('#foot'); if (!f) return;
     const ph = PP.setting('support_phone'), em = PP.setting('support_email');
+    const wa = PP.setting('whatsapp_number', '919074122212'), addr = PP.setting('address', 'Kochi, Ernakulam, Kerala 682023');
     f.innerHTML = html`<div class="wrap"><div class="cols">
-      <div><div class="logo" style="font-size:1.2rem">PAMPINK</div><p class="small muted">Women's care and menstrual products, made simple and delivered to your door.</p></div>
-      <div><b>Shop</b><a href="#/shop">All products</a><a href="#/orders">My orders</a><a href="#/account">My account</a></div>
-      <div><b>Partner with us</b><a href="#/affiliate">Affiliate programme</a><a href="#/distributor">Become a distributor</a></div>
-      <div><b>Help</b>${ph ? html`<a href="tel:${ph}">${ph}</a>` : ''}${em ? html`<a href="mailto:${em}">${em}</a>` : ''}<a href="#" data-act="install" class="hide" id="installLink">Install the app</a></div>
-    </div><p class="small muted center mt">&copy; ${new Date().getFullYear()} PAMPINK. All rights reserved.</p></div>`.s;
+      <div><img src="icons/logo-white.png" alt="PAMPINK" class="foot-logo"><p class="small">Women's care and menstrual products, made simple and delivered to your door.</p>
+        <a class="btn sm wa-btn" href="https://wa.me/${wa}?text=Hi%20PAMPINK" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+      <div><b>Shop</b><a href="#/shop">All products</a><a href="#/cycle">Cycle guide</a><a href="#/care">Care guide</a><a href="#/faq">FAQ</a><a href="#/track">Track order</a></div>
+      <div><b>Partner with us</b><a href="#/affiliate">Affiliate programme</a><a href="#/distributor">Become a distributor</a><a href="#/account">My account</a></div>
+      <div><b>Contact</b><a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp: +${wa}</a>${em ? html`<a href="mailto:${em}">${em}</a>` : ''}${ph ? html`<a href="tel:${ph}">${ph}</a>` : ''}<span class="small">${addr}</span><a href="#" data-act="install" class="hide" id="installLink">Install the app</a></div>
+    </div><p class="small center mt">&copy; ${new Date().getFullYear()} PAMPINK. All rights reserved.</p></div>`.s;
     if (PP.deferredInstall) PP.$('#installLink').classList.remove('hide');
   };
 

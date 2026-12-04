@@ -290,6 +290,19 @@ tbody tr:hover td{background:#fffafc}
 .guide-list{display:grid;gap:14px}
 .guide-list .card{padding:20px}
 
+/* ---------- logo, WhatsApp, text buttons ---------- */
+.logo-img{height:44px;width:auto;max-width:200px;object-fit:contain}
+.foot-logo{height:54px;width:auto;margin-bottom:12px}
+.linkbtn{background:none;border:0;padding:4px;color:var(--pink);font:700 .9rem var(--font);cursor:pointer;text-decoration:underline}
+.wa-float{position:fixed;right:16px;bottom:96px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,211,102,.45);transition:transform .25s var(--ease)}
+.wa-float svg{width:32px;height:32px}
+.wa-float:hover{transform:scale(1.08);text-decoration:none}
+@media(min-width:860px){.wa-float{bottom:24px}}
+.wa-btn{background:#25d366;box-shadow:0 10px 22px rgba(37,211,102,.35);margin-top:12px}
+.wa-btn:hover{background:#1ebe5a;color:#fff}
+.foot .wa-btn{color:#fff}
+.band.alt .btn.ghost{color:var(--plum)}
+
 /* ---------- motion ---------- */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}

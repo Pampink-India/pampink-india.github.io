@@ -47,7 +47,8 @@
         <span class="eyebrow">Women's care &middot; Menstrual health</span>
         <h1>Confidence, <em>every</em> cycle.</h1>
         <p class="lead">Carefully chosen pads, cups, liners and intimate care, with clear guidance for every stage of your cycle.</p>
-        <div class="ctas"><a class="btn" href="#/shop">Shop the collection</a><a class="btn ghost" href="#/cycle">Track my cycle</a></div>
+        <div class="ctas"><a class="btn" href="#/shop">Shop the collection</a><a class="btn ghost" href="https://wa.me/919074122212?text=Hi%20PAMPINK" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        <p class="small muted mt">Kochi, Kerala &middot; <a href="#/cycle">Track my cycle</a> &middot; <a href="#/care">Care guide</a></p>
         <ul class="trust"><li><span>✓</span> Pay by UPI</li><li><span>✓</span> Track your order</li><li><span>✓</span> Free delivery above ${money(free)}</li></ul>
       </div>
       ${heroImg ? html`<div class="hero-photo reveal in"><img src="${heroImg}" alt="PAMPINK care products"></div>` : html`<div class="stage" data-hero>
@@ -74,6 +75,21 @@
       <div class="sec-head reveal"><div><span class="eyebrow">Cycle guide</span><h2 class="mt">Understand the four phases</h2></div><a href="#/cycle">Open cycle tracker &rarr;</a></div>
       <div class="phase-grid">${phases.map(([n, t, when, tip]) => html`<div class="phase reveal" data-tilt="5"><span class="phase-n">${n}</span><h3>${t}</h3><div class="small pill">${when}</div><p class="small muted mt">${tip}</p></div>`)}</div>
       <p class="small muted mt">Every body is different. This is general information, not medical advice.</p>
+    </section>
+
+    <section class="wrap page">
+      <div class="sec-head reveal"><div><span class="eyebrow">Why PAMPINK</span><h2 class="mt">Designed around how you feel</h2></div><a href="#/shop">Explore the range &rarr;</a></div>
+      <div class="perks">
+        <div class="perk reveal"><span class="ic">&#10022;</span><div><b>Soft and gentle</b><p class="small">Soft surface layers that feel light against the skin on everyday days.</p></div></div>
+        <div class="perk reveal"><span class="ic">&#9678;</span><div><b>Secure, leak-aware fit</b><p class="small">Shaped to stay in place through the day and help you feel secure.</p></div></div>
+        <div class="perk reveal"><span class="ic">&#10047;</span><div><b>Breathable comfort</b><p class="small">Designed to keep you fresh, with breathable materials for daily wear.</p></div></div>
+        <div class="perk reveal"><span class="ic">&#9825;</span><div><b>Care you can talk to</b><p class="small">Chat with us on WhatsApp for product help, orders and delivery questions.</p></div></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="band alt reveal"><h2>We are here to help</h2><p>Message us on WhatsApp at +91 90741 22212 or email pampinkxare@gmail.com. Kochi, Ernakulam, Kerala 682023.</p>
+        <div class="row"><a class="btn light" href="https://wa.me/919074122212?text=Hi%20PAMPINK" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="mailto:pampinkxare@gmail.com">Email us</a></div></div>
     </section>
 
     <section class="wrap">

@@ -227,6 +227,7 @@
     ['store_name', 'Store name', 'text'], ['upi_id', 'Your UPI ID (customers pay here)', 'text'], ['upi_name', 'Name shown in UPI apps', 'text'],
     ['shipping_fee', 'Delivery charge (₹)', 'number'], ['free_shipping_above', 'Free delivery above (₹, 0 = never)', 'number'],
     ['affiliate_commission_pct', 'Default affiliate commission (%)', 'number'], ['support_phone', 'Support phone', 'text'], ['support_email', 'Support email', 'email'],
+    ['whatsapp_number', 'WhatsApp number (with country code, no +, e.g. 919074122212)', 'text'], ['address', 'Store address (shown in footer)', 'text'],
     ['hero_image_url', 'Home page photo URL (optional, https link to a photo you have rights to use)', 'url'],
   ];
   VIEWS.settings = async () => {
