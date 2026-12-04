@@ -150,6 +150,7 @@
       if (out == null) return;
       const content = out instanceof Safe ? out : out.html; app.innerHTML = content.s; window.scrollTo(0, 0);
       if (out.after) out.after();
+      if (PP.enhance) PP.enhance(app);
     } catch (e) {
       if (my !== token) return;
       console.error(e);

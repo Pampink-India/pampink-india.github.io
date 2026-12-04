@@ -14,7 +14,7 @@
   function card(p, mode) {
     const price = PP.unitPrice(p, mode), off = mode === 'retail' && p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
     const wsOk = mode !== 'wholesale' || p.wholesale_price != null;
-    return html`<div class="pc">
+    return html`<div class="pc reveal" data-tilt="7">
       <a href="#/product/${p.id}" style="color:inherit">
         <div style="position:relative">${PP.thumb(p)}${p.stock <= 0 ? html`<span class="tag out">Sold out</span>` : off ? html`<span class="tag">${off}% OFF</span>` : ''}</div>
       </a>
@@ -41,25 +41,33 @@
     const free = Number(PP.setting('free_shipping_above', 0));
     return html`
     <section class="hero"><div class="wrap">
-      <div><span class="eyebrow">WOMEN'S CARE &middot; MADE SIMPLE</span>
-        <h1>Care that feels as good as it looks.</h1>
-        <p class="lead">Pads, cups, liners and intimate care, picked with comfort in mind and delivered to your door.</p>
-        <div class="row"><a class="btn" href="#/shop">Shop now</a><a class="btn ghost" href="#/affiliate">Earn with PAMPINK</a></div></div>
-      <div class="art" aria-hidden="true"><svg viewBox="0 0 200 240"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f48fb1"/><stop offset="1" stop-color="#d81b60"/></linearGradient></defs><path d="M100 12C100 12 22 100 22 154a78 78 0 00156 0C178 100 100 12 100 12z" fill="url(#g1)"/><path d="M100 188c-22-16-35-28-35-42a20 20 0 0135-13 20 20 0 0135 13c0 14-13 26-35 42z" fill="#fff"/></svg></div>
+      <div class="reveal">
+        <span class="eyebrow">Women's care, made beautifully simple</span>
+        <h1>Care that feels as <em>good</em> as it looks.</h1>
+        <p class="lead">Premium pads, cups, liners and intimate care, chosen for comfort and delivered to your door.</p>
+        <div class="ctas"><a class="btn" href="#/shop">Shop the collection</a><a class="btn ghost" href="#/affiliate">Earn with PAMPINK</a></div>
+        <div class="stats-row"><div>UPI<span>Pay in seconds</span></div><div>Live<span>Track every order</span></div><div>Secure<span>Private customer data</span></div></div>
+      </div>
+      <div class="stage" data-hero>
+        <div id="hero3d" aria-hidden="true"></div>
+        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 240"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#a3124a"/></linearGradient></defs><path d="M100 12C100 12 22 100 22 154a78 78 0 00156 0C178 100 100 12 100 12z" fill="url(#g1)"/><ellipse cx="100" cy="150" rx="28" ry="22" fill="#fff" opacity=".9"/></svg></div>
+        <div class="float-card a"><span class="dot">\u2713</span><div>Order tracking<small>Step by step, live</small></div></div>
+        <div class="float-card b"><span class="dot">\u20B9</span><div>Free delivery<small>On orders above ${money(PP.setting('free_shipping_above', 499))}</small></div></div>
+      </div>
     </div></section>
     <section class="wrap page">
       <div class="perks">
-        <div class="perk"><div class="ic">🚚</div><div><b>Delivered to you</b><span class="small muted">${free ? 'Free delivery above ' + money(free) : 'Doorstep delivery'}</span></div></div>
-        <div class="perk"><div class="ic">📱</div><div><b>Pay with any UPI app</b><span class="small muted">GPay, PhonePe, Paytm and more</span></div></div>
-        <div class="perk"><div class="ic">📦</div><div><b>Track every order</b><span class="small muted">See each step, start to finish</span></div></div>
-        <div class="perk"><div class="ic">💞</div><div><b>Earn by sharing</b><span class="small muted">Referral commission for affiliates</span></div></div>
+        <div class="perk reveal"><div class="ic">🚚</div><div><b>Delivered to you</b><span class="small muted">${free ? 'Free delivery above ' + money(free) : 'Doorstep delivery'}</span></div></div>
+        <div class="perk reveal"><div class="ic">📱</div><div><b>Pay with any UPI app</b><span class="small muted">GPay, PhonePe, Paytm and more</span></div></div>
+        <div class="perk reveal"><div class="ic">📦</div><div><b>Track every order</b><span class="small muted">See each step, start to finish</span></div></div>
+        <div class="perk reveal"><div class="ic">💞</div><div><b>Earn by sharing</b><span class="small muted">Referral commission for affiliates</span></div></div>
       </div>
       <h2 class="mt2">Shop by category</h2>
       <div class="chips">${cats.map((c) => html`<a class="chip" href="#/shop?cat=${encodeURIComponent(c)}">${c}</a>`)}</div>
       <div class="row between mt2"><h2 style="margin:0">Popular right now</h2><a href="#/shop">View all &rarr;</a></div>
       ${products.length ? html`<div class="cards mt">${products.slice(0, 4).map((p) => card(p, mode))}</div>` : PP.empty('🌸', 'Products coming soon', 'Please check back shortly.')}
-      <div class="band mt2"><h2>Earn with every share</h2><p>Join our affiliate programme, get your own referral link and earn commission on every delivered order.</p><a class="btn" href="#/affiliate">Become an affiliate</a></div>
-      <div class="band alt mt"><h2>Own a store? Become a distributor</h2><p>Wholesale prices and bulk ordering for retailers and resellers. Apply today and we will review your application.</p><a class="btn" href="#/distributor">Apply as distributor</a></div>
+      <div class="band mt2 reveal"><h2>Earn with every share</h2><p>Join our affiliate programme, get your own referral link and earn commission on every delivered order.</p><a class="btn" href="#/affiliate">Become an affiliate</a></div>
+      <div class="band alt mt reveal"><h2>Own a store? Become a distributor</h2><p>Wholesale prices and bulk ordering for retailers and resellers. Apply today and we will review your application.</p><a class="btn" href="#/distributor">Apply as distributor</a></div>
     </section>`;
   }, { name: 'home' });
 
