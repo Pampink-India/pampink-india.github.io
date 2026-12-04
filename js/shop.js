@@ -88,8 +88,8 @@
     </section>
 
     <section class="wrap">
-      <div class="band alt reveal"><h2>We are here to help</h2><p>Message us on WhatsApp at +91 90741 22212 or email pampinkxare@gmail.com. Kochi, Ernakulam, Kerala 682023.</p>
-        <div class="row"><a class="btn light" href="https://wa.me/919074122212?text=Hi%20PAMPINK" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="mailto:pampinkxare@gmail.com">Email us</a></div></div>
+      <div class="band alt reveal"><h2>We are here to help</h2><p>Message us on WhatsApp at +91 90741 22212 or email pampinkcare@gmail.com. Kochi, Ernakulam, Kerala 682023.</p>
+        <div class="row"><a class="btn light" href="https://wa.me/919074122212?text=Hi%20PAMPINK" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="mailto:pampinkcare@gmail.com">Email us</a></div></div>
     </section>
 
     <section class="wrap">

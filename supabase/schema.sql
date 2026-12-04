@@ -517,7 +517,7 @@ create policy "product images admin write" on storage.objects for all
 insert into public.settings (key, value) values
   ('whatsapp_number','919074122212'),
   ('address','Kochi, Ernakulam, Kerala 682023'),
-  ('support_email','pampinkxare@gmail.com')
+  ('support_email','pampinkcare@gmail.com')
 on conflict (key) do update set value = excluded.value where public.settings.value = '';
 
 -- ============ STARTING SETTINGS & SAMPLE PRODUCTS ============
