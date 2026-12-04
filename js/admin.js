@@ -229,6 +229,7 @@
     ['affiliate_commission_pct', 'Default affiliate commission (%)', 'number'], ['support_phone', 'Support phone', 'text'], ['support_email', 'Support email', 'email'],
     ['whatsapp_number', 'WhatsApp number (with country code, no +, e.g. 919074122212)', 'text'], ['address', 'Store address (shown in footer)', 'text'],
     ['hero_image_url', 'Home page photo URL (optional, https link to a photo you have rights to use)', 'url'],
+    ['lifestyle_image_url', 'Home page second photo URL (optional, https link)', 'url'],
   ];
   VIEWS.settings = async () => {
     const rows = await PP.q(PP.sb.from('settings').select('key,value'));

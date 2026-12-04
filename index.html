@@ -12,24 +12,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <a class="logo" href="#/" aria-label="PAMPINK home"><img src="icons/logo-dark.png" alt="PAMPINK" class="logo-img"></a>
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Main menu">
         <a href="#/" data-r="home">Home</a>
+        <div class="dd" data-dd><button class="ddbtn" type="button" data-r="about" aria-haspopup="true">About us</button>
+          <div class="ddmenu"><a href="#/our-story">Our Story</a><a href="#/our-brands">Our Brands</a></div></div>
         <a href="#/shop" data-r="shop">Shop</a>
-        <a href="#/cycle" data-r="cycle">Cycle</a>
-        <a href="#/care" data-r="care">Care guide</a>
-        <a href="#/faq" data-r="faq">FAQ</a>
-        <a href="#/track" data-r="track">Track order</a>
-        <a href="#/affiliate" data-r="affiliate">Earn with us</a>
-        <a href="#/distributor" data-r="distributor">Distributors</a>
-        <a href="#/account" data-r="account" id="navAcc">Login</a>
+        <a href="#/contact" data-r="contact">Contact</a>
+        <div class="dd" data-dd><button class="ddbtn" type="button" id="navAcc" data-r="account" aria-haspopup="true">Login/Register</button>
+          <div class="ddmenu"><a href="#/login">Login / Register</a><a href="#/distributor">Become a Distributor</a><a href="#/affiliate">Become a Promoter</a></div></div>
         <a href="#/cart" data-r="cart" class="cartlink">Cart <span class="badge" data-cartbadge></span></a>
       </nav>
+      <button class="menu-btn" id="menuBtn" type="button" data-act="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
       <a class="cartm cartlink" href="#/cart" aria-label="Cart">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b1620" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 001.5 1.2h8.7a1.5 1.5 0 001.5-1.1L21 8H6"/></svg>
         <span class="badge" data-cartbadge></span>
@@ -37,6 +36,14 @@
     </div>
   </header>
 
+  <div class="mnav" id="mnav" aria-label="Menu">
+    <a href="#/">Home</a>
+    <span class="mnav-h">About us</span><a href="#/our-story" class="sub">Our Story</a><a href="#/our-brands" class="sub">Our Brands</a>
+    <a href="#/shop">Shop</a>
+    <a href="#/contact">Contact</a>
+    <span class="mnav-h">Login/Register</span><a href="#/login" class="sub">Login / Register</a><a href="#/distributor" class="sub">Become a Distributor</a><a href="#/affiliate" class="sub">Become a Promoter</a>
+    <a href="#/cycle">Cycle guide</a><a href="#/care">Care guide</a><a href="#/faq">FAQ</a><a href="#/track">Track order</a>
+  </div>
   <main id="app"><div class="spin" aria-label="Loading"></div></main>
 
   <footer class="foot" id="foot"></footer>
@@ -61,13 +68,14 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
-  <script src="js/core.js?v=3"></script>
-  <script src="js/shop.js?v=2"></script>
+  <script src="js/core.js?v=4"></script>
+  <script src="js/shop.js?v=3"></script>
   <script src="js/account.js?v=2"></script>
   <script src="js/partners.js?v=2"></script>
   <script src="js/care.js?v=2"></script>
   <script src="js/admin.js?v=2"></script>
   <script src="js/effects.js?v=3"></script>
-  <script src="js/boot.js?v=3"></script>
+  <script src="js/pages.js?v=3"></script>
+  <script src="js/boot.js?v=4"></script>
 </body>
 </html>

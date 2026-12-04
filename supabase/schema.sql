@@ -542,3 +542,13 @@ select * from (values
   ('Period Care Combo Box', '10 pads, 10 liners, 1 intimate wash and a hot pouch in a gift box.', 'Combos', 799, 649, 40, 449, 6)
 ) as v(name, description, category, mrp, price, stock, wholesale_price, wholesale_min_qty)
 where not exists (select 1 from public.products);
+
+-- ============ PAMPINK PACKS (safe to re-run) ============
+-- Pack of 20 and 40 are added as HIDDEN (is_active false) with price 0 until the owner sets the price in Admin > Products.
+insert into public.products (name, description, category, mrp, price, stock, is_active)
+select v.name, v.description, 'Sanitary Pads', v.mrp, v.price, 100, v.active from (values
+  ('PAMPINK Sanitary Pads - Pack of 10', 'Soft, comfortable sanitary pads. Pack of 10 pads.', 149::numeric, 149::numeric, true),
+  ('PAMPINK Sanitary Pads - Pack of 20', 'Soft, comfortable sanitary pads. Pack of 20 pads.', 0::numeric, 0::numeric, false),
+  ('PAMPINK Sanitary Pads - Pack of 40', 'Soft, comfortable sanitary pads. Pack of 40 pads.', 0::numeric, 0::numeric, false)
+) as v(name, description, mrp, price, active)
+where not exists (select 1 from public.products p where p.name = v.name);

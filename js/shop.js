@@ -39,36 +39,69 @@
     const products = await fetchProducts(); PP.v.products = products; const mode = PP.cart.mode();
     const free = Number(PP.setting('free_shipping_above', 0));
     const heroImg = PP.setting('hero_image_url', '');
-    const cats = [['Sanitary Pads', '🌸', 'Soft, reliable protection for every flow.'], ['Menstrual Cups', '🌷', 'Reusable comfort, designed to last.'], ['Daily Care', '🍃', 'Light, fresh, everyday confidence.'], ['Intimate Care', '💧', 'Gentle washes for daily hygiene.']];
+    const lifeImg = PP.setting('lifestyle_image_url', '');
+    const WA = 'https://wa.me/' + PP.setting('whatsapp_number', '919074122212') + '?text=Hi%20PAMPINK';
     const phases = [['1', 'Menstrual', 'Days 1 to 5', 'Bleeding starts. Rest, warmth and water can help you feel more comfortable.'], ['2', 'Follicular', 'After your period', 'Energy often builds as the body prepares an egg.'], ['3', 'Ovulation', 'Around mid-cycle', 'An egg may be released. Some people notice more slippery discharge.'], ['4', 'Luteal', 'Last two weeks', 'Hormones shift before a period. Cramps, mood or appetite changes are common.']];
+    const pack = (cls) => html`<div class="pack3d ${cls}" data-tilt="9"><span class="pack-sheen"></span><div class="pack-top"><span>Soft</span><span>Secure</span></div><img class="pack-logo" src="icons/logo-white.png" alt="PAMPINK"><b class="pack-name">Sanitary Pads</b><span class="pack-count">10 pads</span></div>`;
     return html`
-    <section class="hero2"><div class="wrap hero2-grid">
-      <div class="reveal in">
-        <span class="eyebrow">Women's care &middot; Menstrual health</span>
-        <h1>Confidence, <em>every</em> cycle.</h1>
-        <p class="lead">Carefully chosen pads, cups, liners and intimate care, with clear guidance for every stage of your cycle.</p>
-        <div class="ctas"><a class="btn" href="#/shop">Shop the collection</a><a class="btn ghost" href="https://wa.me/919074122212?text=Hi%20PAMPINK" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-        <p class="small muted mt">Kochi, Kerala &middot; <a href="#/cycle">Track my cycle</a> &middot; <a href="#/care">Care guide</a></p>
-        <ul class="trust"><li><span>✓</span> Pay by UPI</li><li><span>✓</span> Track your order</li><li><span>✓</span> Free delivery above ${money(free)}</li></ul>
+    <section class="hero3d">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="wrap hero3d-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Your comfort our priority</span>
+          <h1>Feel safe.<br><em>Feel strong.</em></h1>
+          <p class="lead">Soft, comfortable sanitary pads in easy packs of 10, 20 and 40, for every day of your cycle.</p>
+          <div class="ctas"><a class="btn" href="#/shop">Shop packs</a><a class="btn ghost" href="${WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
+          <ul class="trust"><li><span>&#10003;</span> Pay by UPI</li><li><span>&#10003;</span> Track your order</li><li><span>&#10003;</span> Free delivery above ${money(free)}</li></ul>
+        </div>
+        <div class="hero-visual reveal"><div data-parallax="0.12">
+          ${heroImg ? html`<div class="hero-photo" data-tilt="6"><img src="${heroImg}" alt="PAMPINK"></div>` : pack('')}
+        </div></div>
       </div>
-      ${heroImg ? html`<div class="hero-photo reveal in"><img src="${heroImg}" alt="PAMPINK care products"></div>` : html`<div class="stage" data-hero>
-        <div id="hero3d" aria-hidden="true"></div>
-        <div class="fallback" aria-hidden="true"><svg viewBox="0 0 200 240"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#a3124a"/></linearGradient></defs><path d="M100 12C100 12 22 100 22 154a78 78 0 00156 0C178 100 100 12 100 12z" fill="url(#g1)"/><ellipse cx="100" cy="150" rx="28" ry="22" fill="#fff" opacity=".9"/></svg></div>
-        <div class="float-card a"><span class="dot">📅</span><div>Know your cycle<small>Estimated dates, phase by phase</small></div></div>
-        <div class="float-card b"><span class="dot">🚚</span><div>Track your order<small>Live status, step by step</small></div></div>
-      </div>`}
-    </div></section>
+      <a class="scroll-cue" href="#packs" aria-label="Scroll to packs">Scroll</a>
+    </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => html`<span>Pads</span><i>✦</i><span>Cups</span><i>✦</i><span>Liners</span><i>✦</i><span>Intimate care</span><i>✦</i><span>Cycle guide</span><i>✦</i><span>UPI payments</span><i>✦</i><span>Order tracking</span><i>✦</i>`)}</div></div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => html`<span>Soft</span><i>&#10022;</i><span>Secure</span><i>&#10022;</i><span>Breathable</span><i>&#10022;</i><span>Your comfort our priority</span><i>&#10022;</i><span>Pay by UPI</span><i>&#10022;</i>`)}</div></div>
 
-    <section class="wrap page">
-      <div class="sec-head reveal"><div><span class="eyebrow">Shop by need</span><h2 class="mt">Find your everyday essentials</h2></div><a href="#/shop">View all products &rarr;</a></div>
-      <div class="cat-grid">${cats.map(([n, ic, d]) => html`<a class="cat reveal" href="#/shop?cat=${encodeURIComponent(n)}" data-tilt="6"><span class="cat-ic">${ic}</span><b>${n}</b><span class="small muted">${d}</span></a>`)}</div>
+    <section class="wrap page" id="packs">
+      <div class="sec-head reveal"><div><span class="eyebrow">Our packs</span><h2 class="mt">Choose the pack that fits you</h2></div><a href="#/shop">View all &rarr;</a></div>
+      ${products.length ? html`<div class="cards">${products.slice(0, 3).map((p) => card(p, mode))}</div>` : PP.empty('🌸', 'Packs coming soon', 'Please check back shortly.')}
     </section>
 
     <section class="wrap">
-      <div class="sec-head reveal"><div><span class="eyebrow">Featured</span><h2 class="mt">Made for comfort</h2></div><a href="#/shop">Shop all &rarr;</a></div>
-      ${products.length ? html`<div class="cards">${products.slice(0, 3).map((p) => card(p, mode))}</div>` : PP.empty('🌸', 'Products coming soon', 'Please check back shortly.')}
+      <div class="partner-grid">
+        <div class="partner reveal" data-tilt="5"><span class="eyebrow">Promoter</span><h3>Share PAMPINK, earn commission</h3><p>Minimum start: 1 carton (40 packs). Get your own referral link and track your sales.</p><a class="btn" href="#/affiliate">Become a promoter</a></div>
+        <div class="partner dark reveal" data-tilt="5"><span class="eyebrow">Distributor</span><h3>Wholesale partner</h3><p>Minimum order: 10 cartons. Wholesale pricing for approved distributors.</p><a class="btn light" href="#/distributor">Become a distributor</a></div>
+      </div>
+    </section>
+
+    <section class="wrap page split">
+      <div class="split-media reveal"><div data-parallax="0.08">${lifeImg ? html`<img src="${lifeImg}" alt="PAMPINK">` : pack('small')}</div></div>
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <h2 class="mt">Comfort is our priority</h2>
+        <p class="muted">PAMPINK is a women's care brand based in Kochi, Kerala. We make everyday menstrual care simple, soft and dependable.</p>
+        <div class="ctas"><a class="btn ghost" href="#/our-story">Read our story &rarr;</a><a class="btn ghost" href="#/our-brands">Our brands</a></div>
+      </div>
+    </section>
+
+    <section class="wrap page">
+      <div class="sec-head reveal"><div><span class="eyebrow">Why PAMPINK</span><h2 class="mt">Designed around how you feel</h2></div></div>
+      <div class="perks">
+        <div class="perk reveal"><span class="ic">&#10022;</span><div><b>Soft and gentle</b><p class="small">Soft surface layers that feel light against the skin.</p></div></div>
+        <div class="perk reveal"><span class="ic">&#9678;</span><div><b>Secure fit</b><p class="small">Shaped to stay in place and help you feel secure.</p></div></div>
+        <div class="perk reveal"><span class="ic">&#10047;</span><div><b>Breathable comfort</b><p class="small">Breathable materials for everyday wear.</p></div></div>
+        <div class="perk reveal"><span class="ic">&#9825;</span><div><b>Care you can talk to</b><p class="small">Chat with us on WhatsApp for product, order or delivery help.</p></div></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="band alt reveal"><h2>We are here to help</h2><p>Message us on WhatsApp at +91 90741 22212 or email pampinkcare@gmail.com. Kochi, Ernakulam, Kerala 682023.</p>
+        <div class="row"><a class="btn light" href="${WA}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="mailto:pampinkcare@gmail.com">Email us</a></div></div>
+    </section>
+
+    <section class="wrap">
+      <div class="band reveal"><h2>Where is my order?</h2><p>Enter your order number and mobile number to see every step, from payment check to delivery.</p><a class="btn light" href="#/track">Track my order</a></div>
     </section>
 
     <section class="wrap page">
@@ -78,28 +111,9 @@
     </section>
 
     <section class="wrap page">
-      <div class="sec-head reveal"><div><span class="eyebrow">Why PAMPINK</span><h2 class="mt">Designed around how you feel</h2></div><a href="#/shop">Explore the range &rarr;</a></div>
-      <div class="perks">
-        <div class="perk reveal"><span class="ic">&#10022;</span><div><b>Soft and gentle</b><p class="small">Soft surface layers that feel light against the skin on everyday days.</p></div></div>
-        <div class="perk reveal"><span class="ic">&#9678;</span><div><b>Secure, leak-aware fit</b><p class="small">Shaped to stay in place through the day and help you feel secure.</p></div></div>
-        <div class="perk reveal"><span class="ic">&#10047;</span><div><b>Breathable comfort</b><p class="small">Designed to keep you fresh, with breathable materials for daily wear.</p></div></div>
-        <div class="perk reveal"><span class="ic">&#9825;</span><div><b>Care you can talk to</b><p class="small">Chat with us on WhatsApp for product help, orders and delivery questions.</p></div></div>
-      </div>
-    </section>
-
-    <section class="wrap">
-      <div class="band alt reveal"><h2>We are here to help</h2><p>Message us on WhatsApp at +91 90741 22212 or email pampinkcare@gmail.com. Kochi, Ernakulam, Kerala 682023.</p>
-        <div class="row"><a class="btn light" href="https://wa.me/919074122212?text=Hi%20PAMPINK" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="mailto:pampinkcare@gmail.com">Email us</a></div></div>
-    </section>
-
-    <section class="wrap">
-      <div class="band reveal"><h2>Where is my order?</h2><p>Enter your order number and mobile number to see every step, from payment check to delivery.</p><a class="btn light" href="#/track">Track my order</a></div>
-    </section>
-
-    <section class="wrap page">
       <div class="sec-head reveal"><div><span class="eyebrow">Questions</span><h2 class="mt">Good to know</h2></div><a href="#/faq">All questions &rarr;</a></div>
       <div class="faq-list">
-        <details class="reveal" open><summary>Which product should I choose?</summary><p>Pads suit most flows, liners are for light days and freshness, and cups suit people who are comfortable with internal products. Always read the label.</p></details>
+        <details class="reveal" open><summary>Which pack should I choose?</summary><p>Start with the 10-pad pack to try us. The 20 and 40 pad packs are better value if you use them every cycle.</p></details>
         <details class="reveal"><summary>How do I pay?</summary><p>Pay the total to our UPI ID, then enter the transaction reference (UTR) on the payment screen. We confirm it, then pack your order.</p></details>
         <details class="reveal"><summary>When should I see a doctor?</summary><p>See a doctor if bleeding soaks through a product every hour for several hours, periods last longer than 7 days, or you have severe pain or bleeding between periods.</p></details>
       </div>
